@@ -1,0 +1,297 @@
+/* --- CSS Variables for Theming --- */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --primary-color: #3498db;
+    --primary-hover-color: #2980b9;
+    --surface-color: #f0f0f0;
+    --border-color: #cccccc;
+    --header-bg: #f8f9fa;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --primary-color: #3498db;
+    --primary-hover-color: #5dade2;
+    --surface-color: #2c2c2c;
+    --border-color: #555555;
+    --header-bg: #212121;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* --- General Styles --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.5em;
+    color: var(--text-color);
+}
+
+input, button, select, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5em;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus, button:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+button {
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+button:hover {
+    background-color: var(--primary-hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.25em;
+    font-weight: bold;
+}
+
+section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+section:last-of-type {
+    border-bottom: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --- Header & Theme Switcher --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 4px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.theme-toggle-checkbox {
+    display: none;
+}
+
+.theme-toggle-label {
+    width: 50px;
+    height: 26px;
+    background-color: var(--surface-color);
+    border-radius: 50px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    transition: background-color 0.3s;
+}
+
+.theme-toggle-label::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    top: 3px;
+    left: 4px;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle-checkbox:checked + .theme-toggle-label::after {
+    transform: translateX(23px);
+}
+
+/* --- App Layout --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 1rem;
+}
+
+@media (min-width: 1024px) {
+    .app-container {
+        grid-template-columns: 350px 1fr;
+        gap: 2rem;
+        padding: 2rem;
+        height: calc(100vh - 80px); /* Full height minus header */
+    }
+}
+
+/* --- Controls Panel --- */
+.controls-panel {
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+    overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+    .controls-panel {
+       max-height: 100%;
+    }
+}
+
+.controls-panel h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.controls-panel input[type="text"],
+.controls-panel input[type="file"],
+.controls-panel select,
+.controls-panel textarea {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.font-controls, .bg-control {
+    margin-top: 1rem;
+}
+
+#background-type {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* --- Preview Area --- */
+.preview-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 2rem;
+}
+
+#preview-wrapper {
+    width: 100%;
+    max-width: 1280px;
+    background: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px var(--shadow-color);
+}
+
+#preview-canvas {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    color: #ffffff; /* Default text color on canvas */
+}
+
+#preview-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+#preview-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+#preview-logo {
+    max-width: 150px;
+    max-height: 150px;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 3;
+}
+
+#preview-brand-name, #preview-brand-tagline, #preview-main-content {
+    position: relative;
+    z-index: 3;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+#preview-brand-name { font-size: 3em; }
+#preview-brand-tagline { font-size: 1.5em; }
+#preview-main-content { font-size: 1.2em; margin-top: 1em; }
+
+/* --- Controls for Preview & Export --- */
+#aspect-ratio-controls, #export-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.aspect-ratio-btn.active {
+    background-color: var(--primary-hover-color);
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+#collaboration-status {
+    margin-top: 1rem;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+#conn-status {
+    font-weight: bold;
+}

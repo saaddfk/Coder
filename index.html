@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Brand Studio</title>
+    <meta name="description" content="A web application for creating professional brand visuals.">
+    <meta name="theme-color" content="#1a1a1a"/>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+    <!-- External libs for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoVBL5gI9kLmbG4WdPLEeRIMGdNwiQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <header class="main-header">
+        <h1>Brand Studio</h1>
+        <div class="theme-switcher">
+            <label for="theme-toggle" class="visually-hidden">Theme Switch</label>
+            <input type="checkbox" id="theme-toggle" class="theme-toggle-checkbox">
+            <div class="theme-toggle-label">
+                <span>🌙</span>
+                <span>☀️</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <aside class="controls-panel">
+            <h2>Settings</h2>
+
+            <section id="brand-settings" aria-labelledby="brand-settings-heading">
+                <h3 id="brand-settings-heading">Brand Identity</h3>
+                <label for="brand-name">Brand Name:</label>
+                <input type="text" id="brand-name" value="Your Brand">
+                <label for="brand-tagline">Tagline:</label>
+                <input type="text" id="brand-tagline" value="A catchy tagline">
+                <label for="brand-logo">Logo:</label>
+                <input type="file" id="brand-logo" accept="image/*">
+                <label for="brand-color">Primary Color:</label>
+                <input type="color" id="brand-color" value="#3498db">
+            </section>
+
+            <section id="content-editor" aria-labelledby="content-editor-heading">
+                <h3 id="content-editor-heading">Content</h3>
+                <label for="main-content">Main Text:</label>
+                <textarea id="main-content" rows="4">Welcome to your new brand visual!</textarea>
+                <button id="ai-generate-btn">Generate with AI</button>
+                <div class="font-controls">
+                    <label for="font-size">Font Size:</label>
+                    <input type="range" id="font-size" min="12" max="100" value="32">
+                    <label for="font-family">Font:</label>
+                    <select id="font-family">
+                        <option value="Arial, sans-serif">Arial</option>
+                        <option value="Georgia, serif">Georgia</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif">Lucida Sans</option>
+                    </select>
+                </div>
+            </section>
+
+            <section id="background-settings" aria-labelledby="background-settings-heading">
+                <h3 id="background-settings-heading">Background</h3>
+                <div id="background-type">
+                    <input type="radio" id="bg-type-color" name="bg-type" value="color" checked>
+                    <label for="bg-type-color">Color</label>
+                    <input type="radio" id="bg-type-gradient" name="bg-type" value="gradient">
+                    <label for="bg-type-gradient">Gradient</label>
+                    <input type="radio" id="bg-type-image" name="bg-type" value="image">
+                    <label for="bg-type-image">Image</label>
+                    <input type="radio" id="bg-type-video" name="bg-type" value="video">
+                    <label for="bg-type-video">Video</label>
+                </div>
+                <div id="background-controls">
+                    <div class="bg-control" data-bg-type="color">
+                        <label for="bg-color">Background Color:</label>
+                        <input type="color" id="bg-color" value="#f0f0f0">
+                    </div>
+                    <div class="bg-control" data-bg-type="gradient" style="display: none;">
+                        <label for="bg-gradient-1">Gradient Start:</label>
+                        <input type="color" id="bg-gradient-1" value="#f0f0f0">
+                        <label for="bg-gradient-2">Gradient End:</label>
+                        <input type="color" id="bg-gradient-2" value="#e0e0e0">
+                    </div>
+                    <div class="bg-control" data-bg-type="image" style="display: none;">
+                        <label for="bg-image">Background Image:</label>
+                        <input type="file" id="bg-image" accept="image/*">
+                    </div>
+                    <div class="bg-control" data-bg-type="video" style="display: none;">
+                        <label for="bg-video">Background Video:</label>
+                        <input type="file" id="bg-video" accept="video/*">
+                    </div>
+                </div>
+            </section>
+
+            <section id="templates" aria-labelledby="templates-heading">
+                <h3 id="templates-heading">Templates</h3>
+                <div class="template-list">
+                    <button class="template-btn" data-template="minimalist">Minimalist</button>
+                    <button class="template-btn" data-template="corporate">Corporate</button>
+                    <button class="template-btn" data-template="artistic">Artistic</button>
+                </div>
+            </section>
+        </aside>
+
+        <section class="preview-area">
+            <div id="aspect-ratio-controls">
+                <button class="aspect-ratio-btn active" data-ratio="16/9">16:9</button>
+                <button class="aspect-ratio-btn" data-ratio="1/1">1:1</button>
+                <button class="aspect-ratio-btn" data-ratio="9/16">9:16</button>
+            </div>
+
+            <div id="preview-wrapper">
+                <div id="preview-canvas">
+                    <video id="preview-bg-video" autoplay muted loop playsinline></video>
+                    <div id="preview-bg-overlay"></div>
+                    <img id="preview-logo" src="" alt="Brand Logo" style="display: none;">
+                    <h2 id="preview-brand-name">Your Brand</h2>
+                    <p id="preview-brand-tagline">A catchy tagline</p>
+                    <p id="preview-main-content">Welcome to your new brand visual!</p>
+                </div>
+            </div>
+
+            <div id="export-controls">
+                <button id="export-png">Export PNG</button>
+                <button id="export-jpg">Export JPG</button>
+                <button id="export-svg">Export SVG</button>
+                <button id="export-pdf">Export PDF</button>
+            </div>
+             <div id="collaboration-status">
+                <p>Status: <span id="conn-status">Disconnected</span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/main.js" type="module"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
